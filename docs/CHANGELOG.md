@@ -42,6 +42,7 @@ All notable changes to this project will be documented in this file.
 ### Documentation
 
 - REQ compliance sweep 2026-11-16: Spec Kit baseline maps the 3.4.0 port and SPIs (`WalletQrServiceInterface`, `AppleWalletPassLinkBuilderInterface`, `GoogleWalletSaveLinkBuilderInterface`; FR-WALLET-003), inventory 19/19 (REQ-SPECKIT-001/003).
+- Demo: Symfony 8.2.
 
 ## [3.4.0] - 2026-11-13
 
