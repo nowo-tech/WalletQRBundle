@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[3.4.1] - 2026-12-13](#341---2026-12-13)
 - [[3.4.0] - 2026-11-13](#340---2026-11-13)
 - [[3.3.0] - 2026-11-03](#330---2026-11-03)
 - [[3.2.0] - 2026-10-29](#320---2026-10-29)
@@ -34,6 +35,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.4.1] - 2026-12-13
+
 ### Changed
 
 - PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 (was below 8.6) and a forward-compatibility workflow runs the suite on PHP 8.6 and on Symfony 8.2.
@@ -43,6 +46,8 @@ All notable changes to this project will be documented in this file.
 
 - REQ compliance sweep 2026-11-16: Spec Kit baseline maps the 3.4.0 port and SPIs (`WalletQrServiceInterface`, `AppleWalletPassLinkBuilderInterface`, `GoogleWalletSaveLinkBuilderInterface`; FR-WALLET-003), inventory 19/19 (REQ-SPECKIT-001/003).
 - Demo: Symfony 8.2.
+
+[3.4.1]: https://github.com/nowo-tech/WalletQRBundle/releases/tag/v3.4.1
 
 ## [3.4.0] - 2026-11-13
 
