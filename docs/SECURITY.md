@@ -85,6 +85,7 @@ There is **no** bundled HTTP admin UI or public controller. Host applications su
 | **Empty allowlist** | With an empty allowlist, any https URL may be encoded — treat QR content as host-controlled input; do not pass untrusted user URLs without an allowlist. |
 | **Google Wallet service-account key** | Path configured via `google_wallet.service_account_json`; keep the JSON file out of git, readable only by the app user, rotate on leak. |
 | **JWT origins** | Configure `google_wallet.origins` to your production origins only. |
+| **Runtime settings (REQ-RUNTIME-004)** | No setting may come from the database: the Google issuer id, service-account key path, JWT origins, Apple pass URL pattern and URL allowlist are env-only (outbound API settings and security controls); the enable switches are compile-time wiring. The QR display values are served by QrCodeBundle. See [CONFIGURATION](CONFIGURATION.md#runtime-settings-req-runtime-004). |
 | **Twig / XSS** | QR helpers emit data-URI images or URLs; escape surrounding HTML as usual. Do not mark untrusted strings `is_safe` without policy checks. |
 
 **REQ-SEC-004:** AI audit + remedia **2026-07-29** (Pass (conditional) / Medium); re-audit **2026-09-28** — grade **Pass (good)** / residual risk **Low** (QR URLs through `QrUrlPolicy`; host keeps the Apple / Google keys private and configures the URL allowlist).

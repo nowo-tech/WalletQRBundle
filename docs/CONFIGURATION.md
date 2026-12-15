@@ -8,6 +8,7 @@ All options live under the `nowo_wallet_qr` root key.
 - [Apple Wallet (iOS)](#apple-wallet-ios)
 - [QR code rendering](#qr-code-rendering)
 - [Allowlist scope](#allowlist-scope)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 - [Environment variables](#environment-variables)
 
 ## Google Wallet (Android)
@@ -105,6 +106,32 @@ Links built by the bundle from trusted configuration are encoded **without** the
 - `createAppleWalletQr()` → your `apple_wallet.pass_download_url_pattern` with the URL-encoded pass id.
 
 So `pay.google.com` / your pass host do **not** need to be in the allowlist for those methods (listing them is harmless). Do not pass user-supplied URLs to `createQrForUrl()` / `wallet_qr_for_url()` without an allowlist.
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None of the bundle's settings is DB-capable: every key is env-only (read when the container is built, never from the
+database), so the bundle has no settings port, no Instance Settings section and no `runtime_settings.source`.** A bundle
+with no DB-capable setting takes the documentation-only path of REQ-RUNTIME-004 (rule 6 classification).
+
+| Key | Type | Default | Secret | Env-only | Class and why |
+| --- | --- | --- | --- | --- | --- |
+| `google_wallet.enabled` | bool | `false` | no | yes | compile-time wiring: whether the Google save-link builder service exists (and it fails the build when the issuer or key is missing) |
+| `google_wallet.issuer_id` | string | `''` | no | yes | outbound API setting: Google Wallet issuer id put in every signed JWT |
+| `google_wallet.service_account_json` | string (path) | `''` | no (a path to the secret key) | yes | security control: the signing key location; needed before the database and never stored there |
+| `google_wallet.origins` | string[] | `[]` | no | yes | security control: the JWT `origins` claim restricts where a save may start |
+| `apple_wallet.enabled` | bool | `false` | no | yes | compile-time wiring: whether the pass download URL builder exists |
+| `apple_wallet.pass_download_url_pattern` | string | `''` | no | yes | outbound URL: the host of the encoded link; a database value would let an editor point passes at another host |
+| `qr_code.size` | int | `300` | no | yes (here) | deprecated since 3.2 and compile-time only: forwarded to `nowo_qr_code`, this bundle never reads it. The display default is DB-capable in QrCodeBundle |
+| `qr_code.margin` | int | `10` | no | yes (here) | same as `qr_code.size` |
+| `qr_code.error_correction` | enum | `high` | no | yes (here) | same as `qr_code.size` |
+| `qr_code.url_allowlist` | string[] | `[]` | no | yes | security control: the URL allowlist (QrCodeBundle owns it, with an env ceiling for database profiles since 1.16) |
+
+**Where the QR display values (size, margin, error correction) can come from the database.** WalletQrBundle renders
+nothing itself: `QrCodeService` of the required `nowo-tech/qr-code-bundle` does, with its own profiles and its own
+runtime-settings classification ([QrCodeBundle CONFIGURATION](https://github.com/nowo-tech/QrCodeBundle/blob/main/docs/CONFIGURATION.md#runtime-settings-req-runtime-004)).
+Configure `nowo_qr_code` (preferred, and the only place a database profile can change them) instead of the deprecated
+`nowo_wallet_qr.qr_code`. The bundle owns no secret it could keep in the database and makes no outbound request other
+than the Google save link, which it only builds (no HTTP call).
 
 ## Environment variables
 
