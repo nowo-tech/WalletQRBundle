@@ -35,6 +35,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004, documentation-only path: docs/CONFIGURATION.md classifies every configuration key. None is
+  DB-capable (all env-only: compile-time wiring, outbound API settings, security controls), so the bundle adds no
+  settings port. The deprecated `qr_code.size` / `margin` / `error_correction` are forwarded to `nowo_qr_code`; the
+  QR display values can come from the database through QrCodeBundle. docs/SECURITY.md lists the env-only settings.
+
 ## [3.4.1] - 2026-12-13
 
 ### Changed

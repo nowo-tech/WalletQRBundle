@@ -36,6 +36,10 @@
 
 ## Unreleased
 
+Nothing to do: documentation only (REQ-RUNTIME-004, every setting is env-only). To change the QR size, margin or error
+correction without a deploy, configure `nowo_qr_code` and use QrCodeBundle's database profiles instead of the deprecated
+`nowo_wallet_qr.qr_code`.
+
 ## To 3.4.1
 
 From **3.4.0**:
