@@ -93,7 +93,6 @@ Demos: `make -C demo/symfony8 up`
 - [Installation](docs/INSTALLATION.md)
 - [Configuration](docs/CONFIGURATION.md)
 - [Usage](docs/USAGE.md)
-- [Architecture, SPI and DDD hosts](docs/ARCHITECTURE.md)
 - [Contributing](docs/CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Changelog](docs/CHANGELOG.md)
@@ -106,6 +105,7 @@ Demos: `make -C demo/symfony8 up`
 
 ### Additional documentation
 
+- [Architecture, SPI and DDD hosts](docs/ARCHITECTURE.md)
 - [PSR evaluation (REQ-CS-007)](docs/PSR.md)
 - [GitHub Actions CI requirements](docs/GITHUB_CI.md)
 - [Demo with FrankenPHP](docs/DEMO-FRANKENPHP.md)
